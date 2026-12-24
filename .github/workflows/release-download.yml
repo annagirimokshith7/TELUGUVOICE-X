@@ -48,4 +48,4 @@ jobs:
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
             --title "TELUGUVOICE-X $RELEASE_TAG" \
-            --notes "One-click source download. Extract the archive and run python scripts/bootstrap.py."
+            --notes "One-click source download. Run python scripts/auto_update.py for isolated automatic updates, or python scripts/bootstrap.py for manual installation."
