@@ -28,7 +28,7 @@ export default function App() {
         api.versions().catch(() => []),
         api.workflows().catch(() => []),
         api.adapters(),
-        api.downloads(),
+        api.downloads().catch(() => ({ tag_name: null, assets: [] })),
       ])
       setData({ overview, tasks, agents, providers, approvals, architecture, security, settings, tests, deployment, reports, activity, versions, workflows, adapters, downloads })
     } catch (cause) {
