@@ -28,7 +28,7 @@
 - `python scripts/bootstrap.py`: clean installation and full verification passed after removing `.venv` and `node_modules`
 - `python scripts/bootstrap.py --update --skip-verify`: explicit update path passed
 - Downloads API and one-click release asset tab implemented with a push-triggered source-release workflow using `release.tag`
-- Windows batch wrappers for bootstrap, start, and explicit update added with static validation
+- Windows batch wrappers for bootstrap, explicit update, and isolated automatic start added with static validation
 - Isolated automatic local updater added with verified downloads, safe extraction, cache isolation, and loopback startup
 - GitHub read endpoints now work without GitHub CLI through HTTPS fallback and return controlled outage responses
 
