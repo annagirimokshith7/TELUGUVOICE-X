@@ -141,6 +141,26 @@ def test_fixed_voice_synthesis_does_not_require_audio(tmp_path) -> None:
     assert response.content == b"fixed-voice-generated"
 
 
+def test_github_outages_return_controlled_errors(tmp_path) -> None:
+    client, services = client_for(tmp_path)
+
+    class FailingGitHub:
+        def recent_commits(self, repository):
+            raise RuntimeError("GitHub unavailable")
+
+        def workflow_runs(self, repository):
+            raise RuntimeError("GitHub unavailable")
+
+        def latest_release(self, repository):
+            raise RuntimeError("GitHub unavailable")
+
+    services.github = FailingGitHub()
+    for path in ("/api/activity", "/api/versions", "/api/workflows", "/api/downloads"):
+        response = client.get(path)
+        assert response.status_code == 503
+        assert response.json()["detail"] == "GitHub unavailable"
+
+
 def test_downloads_returns_release_assets(tmp_path) -> None:
     class FakeGitHub:
         def latest_release(self, repository: str) -> dict[str, object]:

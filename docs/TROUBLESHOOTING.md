@@ -8,9 +8,13 @@ Verify that the Mistral GitHub App has this repository selected and has Contents
 
 Check `config/providers.yaml`. Both `enabled` and `free_eligible` must be true, and a model must be selected. Credentials must exist in the environment or secret manager.
 
+## Dashboard GitHub panels are unavailable
+
+Read-only GitHub panels use GitHub CLI when available and an HTTPS API fallback otherwise. If both are unavailable, the API returns `503` and the dashboard keeps optional panels empty. Workflow dispatch still requires GitHub CLI.
+
 ## TTS synthesis returns 503
 
-No verified adapter is registered. Register only an adapter with an approved license and verified Telugu capability. Consent and valid WAV input are also required.
+The requested adapter is not registered or its runtime cannot load. The fixed-voice Indic Tiny adapter is registered; check the server log for model download or runtime errors. Reference-based adapters also require consent and valid WAV input.
 
 ## Managed Studio deployment fails
 

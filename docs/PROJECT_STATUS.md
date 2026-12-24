@@ -14,10 +14,11 @@
 - Downloads tab with one-click GitHub release assets and a push-triggered source-release workflow
 - Windows batch wrappers for bootstrap, start, and explicit update
 - Isolated automatic local updater with verified release downloads, safe extraction, cached dependencies, and loopback startup
+- GitHub read endpoints with CLI and HTTPS fallback, controlled outage responses, and dashboard resilience
 
 ## Verification evidence
 
-- Python tests: 44 passed
+- Python tests: 48 passed
 - Frontend tests: 1 passed
 - Frontend production build: passed
 - `npm audit`: 0 vulnerabilities after dependency upgrades
