@@ -1,0 +1,31 @@
+agents:
+  - role: architect
+    instruction: agents/architect.md
+    allowed_paths: [docs/, config/, orchestrator/]
+  - role: research
+    instruction: agents/research.md
+    allowed_paths: [docs/, reports/, experiments/]
+  - role: backend
+    instruction: agents/backend.md
+    allowed_paths: [backend/, orchestrator/, providers/, tests/]
+  - role: frontend
+    instruction: agents/frontend.md
+    allowed_paths: [frontend/]
+  - role: tts
+    instruction: agents/tts.md
+    allowed_paths: [tts/, audio/, experiments/]
+  - role: audio
+    instruction: agents/audio.md
+    allowed_paths: [audio/, tts/]
+  - role: qa
+    instruction: agents/qa.md
+    allowed_paths: [tests/, scripts/]
+  - role: security
+    instruction: agents/security.md
+    allowed_paths: [.github/, scripts/, docs/SECURITY.md]
+  - role: documentation
+    instruction: agents/documentation.md
+    allowed_paths: [docs/, README.md]
+  - role: reviewer
+    instruction: agents/reviewer.md
+    allowed_paths: []

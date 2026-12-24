@@ -1,0 +1,10 @@
+project_id: teluguvoice-x
+workflow_id: teluguvoice-x-factory
+phase: foundation
+default_branch: main
+repository: annagirimokshith7/TELUGUVOICE-X
+checkpoint_enabled: true
+human_approval: true
+require_pr_review: true
+auto_merge_main: false
+auto_deploy: false
