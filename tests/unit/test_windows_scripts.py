@@ -11,6 +11,6 @@ def test_windows_scripts_have_crlf_and_expected_commands() -> None:
         assert b"\n" not in data.replace(b"\r\n", b"")
     assert b"scripts/bootstrap.py" in scripts["bootstrap.bat"]
     assert b"--update" in scripts["update.bat"]
-    assert b"uvicorn" in scripts["start.bat"]
-    assert b"npm --prefix frontend run dev" in scripts["start.bat"]
-    assert b"VITE_API_URL" in scripts["start.bat"]
+    assert b"scripts/auto_update.py" in scripts["start.bat"]
+    assert b"--reload" not in scripts["start.bat"]
+    assert b"uvicorn" not in scripts["start.bat"]

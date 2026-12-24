@@ -30,7 +30,7 @@ python scripts/tts_smoke.py --voice female
 
 See [docs/TTS_MODELS.md](docs/TTS_MODELS.md) for model research, license evidence, and the remaining reference-cloning verification task.
 
-On Windows, use `scripts\bootstrap.bat` to install, `scripts\start.bat` to start the API and dashboard, and `scripts\update.bat` for an explicit upgrade.
+On Windows, use `scripts\bootstrap.bat` to install, `scripts\start.bat` to launch the isolated automatic updater and app, and `scripts\update.bat` for an explicit dependency upgrade.
 
 For the isolated automatic update-and-start launcher, run:
 

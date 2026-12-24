@@ -33,7 +33,7 @@ Updates are never performed implicitly by the default install.
 ## Windows
 
 - `scripts\bootstrap.bat` installs and verifies everything. Pass `--skip-verify` for installation only or `--update` for an explicit upgrade.
-- `scripts\start.bat` starts the FastAPI server and React dashboard in separate windows.
+- `scripts\start.bat` launches the isolated automatic updater, which starts the FastAPI server and React dashboard on loopback.
 - `scripts\update.bat` performs an explicit dependency upgrade and full verification.
 
 These are Windows wrappers around `scripts/bootstrap.py`; they do not duplicate dependency logic.

@@ -12,7 +12,7 @@
 - GitHub Actions quality, security, integration, orchestrator, worker, recovery, maintenance, release, and manual dashboard deployment workflows
 - Idempotent bootstrap installer with pinned constraints and explicit update mode
 - Downloads tab with one-click GitHub release assets and a push-triggered source-release workflow
-- Windows batch wrappers for bootstrap, start, and explicit update
+- Windows batch wrappers for bootstrap, explicit update, and isolated automatic start through `auto_update.py`
 - Isolated automatic local updater with verified release downloads, safe extraction, cached dependencies, and loopback startup
 - GitHub read endpoints with CLI and HTTPS fallback, controlled outage responses, and dashboard resilience
 
