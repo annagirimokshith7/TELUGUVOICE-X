@@ -15,6 +15,7 @@
 - Frontend tests: 1 passed
 - Frontend production build: passed
 - `npm audit`: 0 vulnerabilities after dependency upgrades
+- `pip-audit`: no known vulnerabilities after upgrading pytest and pytest-asyncio
 - Secret scan: no patterns detected
 - Orchestrator smoke test: passed
 - Disabled-provider worker behavior: verified blocked with exit status 2

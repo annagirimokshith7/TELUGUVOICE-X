@@ -17,6 +17,7 @@
 - `npm test`: 1 passed
 - `npm run build`: passed
 - `npm audit`: 0 vulnerabilities after upgrading Vite, Vitest, jsdom, and the React plugin
+- `pip-audit`: no known vulnerabilities after upgrading pytest and pytest-asyncio
 - `python scripts/secret_scan.py .`: no secret patterns detected
 - `python scripts/orchestrator_smoke.py`: completed and produced a checkpoint
 - `python scripts/agent_worker.py`: correctly returned blocked status 2 because no verified free provider is enabled
