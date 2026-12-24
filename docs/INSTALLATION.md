@@ -14,7 +14,7 @@ Run from the repository root after cloning or downloading the repository. Downlo
 python scripts/bootstrap.py
 ```
 
-The installer is idempotent. It creates `.venv` when needed, installs the project and test tools using `config/constraints.txt`, runs `npm ci` in `frontend/`, and then executes the secret scan, Python tests, `pip-audit`, frontend tests, `npm audit`, and the production build.
+The installer is idempotent. It creates `.venv` when needed, installs the project, test tools, and TTS runtime using `config/constraints.txt`, runs `npm ci` in `frontend/`, and then executes the secret scan, Python tests, `pip-audit`, frontend tests, `npm audit`, and the production build.
 
 For installation without verification:
 
@@ -43,9 +43,12 @@ These are Windows wrappers around `scripts/bootstrap.py`; they do not duplicate 
 ```bash
 python -m venv .venv
 . .venv/bin/activate
-python -m pip install -e '.[test]' pip-audit
+python -m pip install -e '.[test,tts]' pip-audit
 python -m pytest
+python scripts/tts_smoke.py --voice female
 ```
+
+The smoke test downloads the official ONNX model on first use and writes a Telugu WAV to the system temporary directory. See [TTS_MODELS.md](TTS_MODELS.md) for license and verification details.
 
 Frontend:
 

@@ -10,6 +10,7 @@ The authoritative specification is [docs/PROJECT_BOOK.md](docs/PROJECT_BOOK.md).
 - Free-only provider policy with disabled-by-default OpenRouter and Groq adapters
 - FastAPI control plane and React dashboard
 - WAV validation, normalization, Telugu text validation, consent checks, and verified-adapter registry
+- Verified Telugu fixed-voice TTS through the Indic Tiny ONNX adapter, with male/female voices and WAV download
 - GitHub Actions quality, security, integration, orchestrator, worker, recovery, maintenance, release, and manual dashboard deployment workflows
 - Downloads tab with one-click GitHub release assets
 
@@ -19,7 +20,15 @@ The authoritative specification is [docs/PROJECT_BOOK.md](docs/PROJECT_BOOK.md).
 python scripts/bootstrap.py
 ```
 
-The bootstrap command creates `.venv`, installs pinned Python and frontend dependencies, and runs tests, builds, and security audits. Use `python scripts/bootstrap.py --skip-verify` for installation only, or `python scripts/bootstrap.py --update` to upgrade dependencies and refresh pins.
+The bootstrap command creates `.venv`, installs pinned Python, TTS, and frontend dependencies, and runs tests, builds, and security audits. Use `python scripts/bootstrap.py --skip-verify` for installation only, or `python scripts/bootstrap.py --update` to upgrade dependencies and refresh pins.
+
+Run a real Telugu inference smoke test after installation:
+
+```bash
+python scripts/tts_smoke.py --voice female
+```
+
+See [docs/TTS_MODELS.md](docs/TTS_MODELS.md) for model research, license evidence, and the remaining reference-cloning verification task.
 
 On Windows, use `scripts\bootstrap.bat` to install, `scripts\start.bat` to start the API and dashboard, and `scripts\update.bat` for an explicit upgrade.
 
@@ -41,7 +50,7 @@ See [docs/INSTALLATION.md](docs/INSTALLATION.md) and [docs/DEPLOYMENT.md](docs/D
 ## Current limitations
 
 - No verified free AI provider is enabled, so external agent generation remains blocked pending manual eligibility verification.
-- No verified Telugu TTS model is registered, so synthesis returns `503` until model, license, capability, and lawful audio are verified.
+- Reference-based Telugu voice cloning is not registered yet; ZONOS3-Mini requires a real Telugu inference and quality evaluation before adapter registration.
 - Managed Mistral Studio deployment is unavailable on the current Free plan.
 - GitHub Pages deployment requires manual dispatch and repository configuration.
 

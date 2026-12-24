@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/secret_scan.py .
-      - run: python -m pip install -e '.[test]' pip-audit
+      - run: python -m pip install -e '.[test,tts]' pip-audit
       - run: python -m pip_audit
       - uses: actions/setup-node@v4
         with:

@@ -24,6 +24,11 @@ test = [
   "pytest>=9.0.3,<10",
   "pytest-asyncio>=1.5,<2",
 ]
+tts = [
+  "huggingface_hub>=0.29,<3",
+  "numpy>=1.26,<3",
+  "onnxruntime>=1.20,<2",
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["orchestrator", "providers", "backend", "tts", "audio"]
