@@ -13,7 +13,7 @@
 
 ## Verification
 
-- `python -m pytest`: 30 passed
+- `python -m pytest`: 31 passed
 - `npm test`: 1 passed
 - `npm run build`: passed
 - `npm audit`: 0 vulnerabilities after upgrading Vite, Vitest, jsdom, and the React plugin
@@ -24,6 +24,7 @@
 - `python scripts/bootstrap.py`: clean installation and full verification passed after removing `.venv` and `node_modules`
 - `python scripts/bootstrap.py --update --skip-verify`: explicit update path passed
 - Downloads API and one-click release asset tab implemented with a push-triggered source-release workflow using `release.tag`
+- Windows batch wrappers for bootstrap, start, and explicit update added with static validation
 
 ## Not deployed
 

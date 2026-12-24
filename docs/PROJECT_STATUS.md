@@ -10,10 +10,11 @@
 - GitHub Actions quality, security, integration, orchestrator, worker, recovery, maintenance, release, and manual dashboard deployment workflows
 - Idempotent bootstrap installer with pinned constraints and explicit update mode
 - Downloads tab with one-click GitHub release assets and a push-triggered source-release workflow
+- Windows batch wrappers for bootstrap, start, and explicit update
 
 ## Verification evidence
 
-- Python tests: 30 passed
+- Python tests: 31 passed
 - Frontend tests: 1 passed
 - Frontend production build: passed
 - `npm audit`: 0 vulnerabilities after dependency upgrades
