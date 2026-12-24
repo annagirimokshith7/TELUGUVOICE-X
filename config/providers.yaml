@@ -1,0 +1,11 @@
+providers:
+  - type: openrouter
+    enabled: false
+    free_eligible: false
+    model: ""
+    api_key_env: OPENROUTER_API_KEY
+  - type: groq
+    enabled: false
+    free_eligible: false
+    model: ""
+    api_key_env: GROQ_API_KEY

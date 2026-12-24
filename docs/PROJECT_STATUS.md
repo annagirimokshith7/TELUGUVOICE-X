@@ -1,0 +1,28 @@
+# Project status
+
+## Implemented and tested
+
+- Project book and agent role instructions
+- Task graph, bounded scheduler, retries, approvals, SQLite state, checkpoints, and sanitized audit logging
+- Free-only policy enforcement and disabled-by-default provider adapters
+- FastAPI control plane and React dashboard
+- WAV validation, normalization, Telugu text validation, consent checks, TTS adapter registry, and evaluation helpers
+- GitHub Actions quality, security, integration, orchestrator, worker, recovery, maintenance, release, and manual dashboard deployment workflows
+
+## Verification evidence
+
+- Python tests: 25 passed
+- Frontend tests: 1 passed
+- Frontend production build: passed
+- `npm audit`: 0 vulnerabilities after dependency upgrades
+- Secret scan: no patterns detected
+- Orchestrator smoke test: passed
+- Disabled-provider worker behavior: verified blocked with exit status 2
+
+## Blocked or requiring human action
+
+- No verified free AI provider is enabled; external agent generation is blocked until manual eligibility verification.
+- No verified Telugu TTS model is registered; synthesis returns 503 until model, license, capability, and lawful audio are verified.
+- Managed Mistral Studio deployment is unavailable on the Free plan.
+- GitHub Pages deployment requires manual dispatch and repository Pages configuration.
+- Branch protection must be configured by the repository administrator.
