@@ -13,10 +13,11 @@
 - Idempotent bootstrap installer with pinned constraints and explicit update mode
 - Downloads tab with one-click GitHub release assets and a push-triggered source-release workflow
 - Windows batch wrappers for bootstrap, start, and explicit update
+- Isolated automatic local updater with verified release downloads, safe extraction, cached dependencies, and loopback startup
 
 ## Verification evidence
 
-- Python tests: 37 passed
+- Python tests: 44 passed
 - Frontend tests: 1 passed
 - Frontend production build: passed
 - `npm audit`: 0 vulnerabilities after dependency upgrades
@@ -26,6 +27,7 @@
 - Disabled-provider worker behavior: verified blocked with exit status 2
 - Clean bootstrap after removing `.venv` and `node_modules`: passed with `pip 26.3.1`
 - Explicit update mode with `--update --skip-verify`: passed
+- Automatic updater release check, SHA-256 verification, and safe extraction: passed
 
 ## Blocked or requiring human action
 

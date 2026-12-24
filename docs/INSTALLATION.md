@@ -38,6 +38,10 @@ Updates are never performed implicitly by the default install.
 
 These are Windows wrappers around `scripts/bootstrap.py`; they do not duplicate dependency logic.
 
+## Automatic local update and start
+
+Run `python scripts/auto_update.py` to check for a newer release, verify and install it in an isolated `.auto-update` folder, and start the app on loopback. Use `--check-only` for a download-free status check. See [AUTO_UPDATE.md](AUTO_UPDATE.md) for isolation and recovery behavior.
+
 ## Manual setup
 
 ```bash
