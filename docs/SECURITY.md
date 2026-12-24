@@ -20,7 +20,7 @@ Run:
 python scripts/secret_scan.py .
 ```
 
-CI also runs Gitleaks, `pip-audit`, and `npm audit`.
+CI also runs `pip-audit` and `npm audit`, alongside the repository secret scanner.
 
 ## Audit privacy
 

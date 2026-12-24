@@ -1,9 +1,14 @@
 name: release-download
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - release.tag
   workflow_dispatch:
     inputs:
       tag:
-        required: true
+        required: false
         description: Release tag, for example v0.1.0
 permissions:
   contents: write
@@ -12,17 +17,33 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      RELEASE_TAG: ${{ inputs.tag }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - id: tag
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          if [ -n "$INPUT_TAG" ]; then
+            tag="$INPUT_TAG"
+          else
+            tag=$(cat release.tag)
+          fi
+          tag=$(printf '%s' "$tag" | tr -d '[:space:]')
+          if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Invalid release tag: $tag" >&2
+            exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
       - run: git archive --format=zip --output=teluguvoice-x.zip HEAD
       - uses: actions/upload-artifact@v4
         with:
           name: teluguvoice-x-source
           path: teluguvoice-x.zip
-      - run: |
+      - env:
+          RELEASE_TAG: ${{ steps.tag.outputs.tag }}
+        run: |
           gh release create "$RELEASE_TAG" teluguvoice-x.zip \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \

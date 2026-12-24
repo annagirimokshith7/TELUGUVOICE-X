@@ -23,7 +23,7 @@
 - `python scripts/agent_worker.py`: correctly returned blocked status 2 because no verified free provider is enabled
 - `python scripts/bootstrap.py`: clean installation and full verification passed after removing `.venv` and `node_modules`
 - `python scripts/bootstrap.py --update --skip-verify`: explicit update path passed
-- Downloads API and one-click release asset tab implemented with a manual source-release workflow
+- Downloads API and one-click release asset tab implemented with a push-triggered source-release workflow using `release.tag`
 
 ## Not deployed
 
