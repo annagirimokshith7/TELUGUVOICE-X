@@ -1,4 +1,4 @@
-import type { AgentInfo, Approval, Commit, Overview, ProviderStatus, Settings, Task } from '../types'
+import type { AgentInfo, Approval, Commit, Downloads, Overview, ProviderStatus, Settings, Task } from '../types'
 
 const base = import.meta.env.VITE_API_URL || ''
 
@@ -39,6 +39,7 @@ export const api = {
   activity: () => request<Commit[]>('/activity'),
   versions: () => request<Commit[]>('/versions'),
   workflows: () => request<Array<Record<string, unknown>>>('/workflows'),
+  downloads: () => request<Downloads>('/downloads'),
   validateText: (text: string) => request<{ valid: boolean; normalized: string }>('/tts/text/validate', json('POST', { text })),
   adapters: () => request<Array<Record<string, unknown>>>('/tts/adapters'),
   synthesize: (form: FormData) =>

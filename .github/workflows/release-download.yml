@@ -1,0 +1,30 @@
+name: release-download
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        required: true
+        description: Release tag, for example v0.1.0
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      RELEASE_TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: git archive --format=zip --output=teluguvoice-x.zip HEAD
+      - uses: actions/upload-artifact@v4
+        with:
+          name: teluguvoice-x-source
+          path: teluguvoice-x.zip
+      - run: |
+          gh release create "$RELEASE_TAG" teluguvoice-x.zip \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "TELUGUVOICE-X $RELEASE_TAG" \
+            --notes "One-click source download. Extract the archive and run python scripts/bootstrap.py."

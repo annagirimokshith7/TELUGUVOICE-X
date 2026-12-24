@@ -11,6 +11,7 @@ The authoritative specification is [docs/PROJECT_BOOK.md](docs/PROJECT_BOOK.md).
 - FastAPI control plane and React dashboard
 - WAV validation, normalization, Telugu text validation, consent checks, and verified-adapter registry
 - GitHub Actions quality, security, integration, orchestrator, worker, recovery, maintenance, release, and manual dashboard deployment workflows
+- Downloads tab with one-click GitHub release assets
 
 ## Quickstart
 

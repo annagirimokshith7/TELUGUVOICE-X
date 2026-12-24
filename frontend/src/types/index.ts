@@ -58,3 +58,14 @@ export interface Commit {
   sha: string
   commit: { message: string; author: { name: string; date: string } }
 }
+
+export interface DownloadAsset {
+  name: string
+  url: string
+  size: number
+}
+
+export interface Downloads {
+  tag_name: string | null
+  assets: DownloadAsset[]
+}

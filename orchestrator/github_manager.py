@@ -33,3 +33,12 @@ class GitHubManager:
     def workflow_runs(self, repository: str, limit: int = 10) -> list[dict[str, Any]]:
         output = self._run(["api", f"repos/{repository}/actions/runs?per_page={limit}"])
         return json.loads(output).get("workflow_runs", [])
+
+    def latest_release(self, repository: str) -> dict[str, Any] | None:
+        try:
+            output = self._run(["api", f"repos/{repository}/releases/latest"])
+        except RuntimeError as error:
+            if "404" in str(error):
+                return None
+            raise
+        return json.loads(output)

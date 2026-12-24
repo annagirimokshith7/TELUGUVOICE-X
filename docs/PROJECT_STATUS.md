@@ -9,10 +9,11 @@
 - WAV validation, normalization, Telugu text validation, consent checks, TTS adapter registry, and evaluation helpers
 - GitHub Actions quality, security, integration, orchestrator, worker, recovery, maintenance, release, and manual dashboard deployment workflows
 - Idempotent bootstrap installer with pinned constraints and explicit update mode
+- Downloads tab with one-click GitHub release assets and a manual source-release workflow
 
 ## Verification evidence
 
-- Python tests: 29 passed
+- Python tests: 30 passed
 - Frontend tests: 1 passed
 - Frontend production build: passed
 - `npm audit`: 0 vulnerabilities after dependency upgrades

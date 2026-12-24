@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { StatCard } from '../components/StatCard'
 import { StatusBadge } from '../components/StatusBadge'
-import type { AgentInfo, Approval, Commit, Overview, ProviderStatus, Settings, Task } from '../types'
+import type { AgentInfo, Approval, Commit, Downloads, Overview, ProviderStatus, Settings, Task } from '../types'
 
 type Data = Record<string, any>
 
@@ -203,6 +203,7 @@ export function Dashboard({ active, data, onCreateTask, onRetryTask, onCancelTas
   const providers = (data.providers?.providers || []) as ProviderStatus[]
   const approvals = (data.approvals || []) as Approval[]
   const commits = (data.activity || data.versions || []) as Commit[]
+  const downloads = (data.downloads || { tag_name: null, assets: [] }) as Downloads
   let content: ReactNode
   switch (active) {
     case 'agents':
@@ -239,6 +240,27 @@ export function Dashboard({ active, data, onCreateTask, onRetryTask, onCancelTas
       break
     case 'tts':
       content = <TtsPage adapters={data.adapters || []} onSynthesize={onSynthesize} />
+      break
+    case 'downloads':
+      content = (
+        <Section title="One-click downloads">
+          {downloads.tag_name && <p className="text-sm">Latest release: <strong>{downloads.tag_name}</strong></p>}
+          {downloads.assets.length ? (
+            <ul className="mt-4 space-y-3">
+              {downloads.assets.map(asset => (
+                <li key={asset.name} className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-50 p-4">
+                  <div>
+                    <p className="font-mono text-sm font-semibold">{asset.name}</p>
+                    <p className="text-xs text-slate-500">{asset.size} bytes</p>
+                  </div>
+                  <a href={asset.url} download={asset.name} className="rounded-lg bg-cyan-600 px-4 py-2 text-sm font-medium text-white">Download</a>
+                </li>
+              ))}
+            </ul>
+          ) : <Empty>No release assets have been published yet.</Empty>}
+          <p className="mt-4 text-sm text-slate-500">Extract the ZIP archive, then run <code>python scripts/bootstrap.py</code>.</p>
+        </Section>
+      )
       break
     case 'settings':
       content = data.settings ? <SettingsPage settings={data.settings} onSaveSettings={onSaveSettings} /> : <Empty>Settings are not loaded.</Empty>

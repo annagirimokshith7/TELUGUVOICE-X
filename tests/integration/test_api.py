@@ -109,3 +109,25 @@ def test_synthesis_requires_verified_adapter(tmp_path) -> None:
             data={"adapter_name": "default", "text": "నమస్కారం", "consent": "true"},
         )
     assert response.status_code == 503
+
+
+def test_downloads_returns_release_assets(tmp_path) -> None:
+    class FakeGitHub:
+        def latest_release(self, repository: str) -> dict[str, object]:
+            return {
+                "tag_name": "v0.1.0",
+                "assets": [
+                    {
+                        "name": "teluguvoice-x.zip",
+                        "browser_download_url": "https://example.invalid/teluguvoice-x.zip",
+                        "size": 123,
+                    }
+                ],
+            }
+
+    client, services = client_for(tmp_path)
+    services.github = FakeGitHub()
+    response = client.get("/api/downloads")
+    assert response.status_code == 200
+    assert response.json()["tag_name"] == "v0.1.0"
+    assert response.json()["assets"][0]["name"] == "teluguvoice-x.zip"
