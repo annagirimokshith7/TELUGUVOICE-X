@@ -18,7 +18,9 @@ The workflow has no automatic push trigger. Deployment requires explicit dispatc
 
 ## One-click download
 
-Manually dispatch `release-download.yml` with a new tag, such as `v0.1.0`. The workflow archives the tracked source as `teluguvoice-x.zip` and creates a GitHub release asset. The dashboard **Downloads** tab lists the latest release assets through `/api/downloads`.
+Update `release.tag` with a new version, such as `v0.1.0`, and merge it through a pull request. When the change reaches `main`, `release-download.yml` runs automatically, archives the tracked source as `teluguvoice-x.zip`, and creates a GitHub release asset. The dashboard **Downloads** tab lists the latest release assets through `/api/downloads`.
+
+Manual dispatch remains available as a fallback with an optional tag input.
 
 ## Branch protection
 
