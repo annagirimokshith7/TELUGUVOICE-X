@@ -111,6 +111,36 @@ def test_synthesis_requires_verified_adapter(tmp_path) -> None:
     assert response.status_code == 503
 
 
+def test_fixed_voice_synthesis_does_not_require_audio(tmp_path) -> None:
+    from tts.adapters.base import BaseTTSAdapter
+
+    class FixedVoiceAdapter(BaseTTSAdapter):
+        name = "fixed-voice-test"
+        model = "fixed-voice-test"
+        license_approved = True
+        telugu_verified = True
+        reference_based = False
+        requires_reference_audio = False
+
+        async def synthesize(self, text, reference_audio, settings):
+            return b"fixed-voice-generated"
+
+        def get_capabilities(self):
+            return {"name": self.name, "output_format": "audio/wav"}
+
+        async def health_check(self):
+            return True
+
+    client, services = client_for(tmp_path)
+    services.tts.register(FixedVoiceAdapter())
+    response = client.post(
+        "/api/tts/synthesize",
+        data={"adapter_name": "fixed-voice-test", "text": "నమస్కారం", "voice": "female", "speed": "1.0"},
+    )
+    assert response.status_code == 200
+    assert response.content == b"fixed-voice-generated"
+
+
 def test_downloads_returns_release_assets(tmp_path) -> None:
     class FakeGitHub:
         def latest_release(self, repository: str) -> dict[str, object]:

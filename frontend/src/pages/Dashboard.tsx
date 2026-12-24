@@ -165,7 +165,16 @@ function SettingsPage({ settings, onSaveSettings }: { settings: Settings; onSave
 function TtsPage({ adapters, onSynthesize }: { adapters: Array<Record<string, unknown>>; onSynthesize: DashboardProps['onSynthesize'] }) {
   const [audioUrl, setAudioUrl] = useState('')
   const [error, setError] = useState('')
+  const [selectedName, setSelectedName] = useState('')
   useEffect(() => () => { if (audioUrl) URL.revokeObjectURL(audioUrl) }, [audioUrl])
+  useEffect(() => {
+    if (adapters.length && !adapters.some(adapter => adapter.name === selectedName)) {
+      setSelectedName(String(adapters[0].name))
+    }
+  }, [adapters, selectedName])
+  const selected = adapters.find(adapter => adapter.name === selectedName)
+  const requiresReference = selected ? selected.requires_reference_audio !== false : true
+  const voices = Array.isArray(selected?.voices) ? selected.voices as string[] : []
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     setError('')
@@ -181,13 +190,21 @@ function TtsPage({ adapters, onSynthesize }: { adapters: Array<Record<string, un
       <Section title="Registered adapters">
         {adapters.length ? <pre className="overflow-auto rounded-xl bg-slate-950 p-4 text-xs text-emerald-300">{JSON.stringify(adapters, null, 2)}</pre> : <Empty>No verified Telugu model is registered. Synthesis will return 503 until one is approved and tested.</Empty>}
       </Section>
-      <Section title="Consent-checked synthesis">
+      <Section title="Telugu synthesis">
         <form onSubmit={submit} className="grid max-w-2xl gap-4">
-          <label className="text-sm font-medium">Adapter name<input name="adapter_name" defaultValue="default" required className="mt-1 w-full rounded-lg border border-slate-300 p-2" /></label>
+          <label className="text-sm font-medium">Adapter name
+            <select name="adapter_name" value={selectedName} onChange={event => setSelectedName(event.target.value)} required disabled={!adapters.length} className="mt-1 w-full rounded-lg border border-slate-300 p-2">
+              {adapters.map(adapter => <option key={String(adapter.name)} value={String(adapter.name)}>{String(adapter.name)}</option>)}
+            </select>
+          </label>
           <label className="text-sm font-medium">Telugu text<textarea name="text" required rows={4} placeholder="తెలుగు వచనం" className="mt-1 w-full rounded-lg border border-slate-300 p-2" /></label>
-          <label className="text-sm font-medium">WAV reference<input name="audio" type="file" accept=".wav" required className="mt-1 w-full rounded-lg border border-slate-300 p-2" /></label>
-          <label className="flex items-center gap-2 text-sm font-medium"><input name="consent" type="checkbox" value="true" required /> I have documented speaker consent</label>
-          <button className="rounded-lg bg-cyan-600 px-4 py-2 font-medium text-white">Validate and synthesize</button>
+          {voices.length > 0 && <div className="grid gap-4 sm:grid-cols-2">
+            <label className="text-sm font-medium">Voice<select name="voice" defaultValue={voices[0]} className="mt-1 w-full rounded-lg border border-slate-300 p-2">{voices.map(voice => <option key={voice} value={voice}>{voice}</option>)}</select></label>
+            <label className="text-sm font-medium">Speed<input name="speed" type="number" min="0.25" max="4" step="0.05" defaultValue="1.0" className="mt-1 w-full rounded-lg border border-slate-300 p-2" /></label>
+          </div>}
+          <label className="text-sm font-medium">WAV reference {requiresReference ? '(required)' : '(optional for fixed-voice adapters)'}<input name="audio" type="file" accept=".wav" required={requiresReference} className="mt-1 w-full rounded-lg border border-slate-300 p-2" /></label>
+          {requiresReference ? <label className="flex items-center gap-2 text-sm font-medium"><input name="consent" type="checkbox" value="true" required /> I have documented speaker consent</label> : <p className="text-xs text-slate-500">This fixed-voice adapter does not clone a speaker. Disclose that the output is synthetic speech.</p>}
+          <button disabled={!adapters.length} className="rounded-lg bg-cyan-600 px-4 py-2 font-medium text-white disabled:opacity-50">Validate and synthesize</button>
         </form>
         {error && <p className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
         {audioUrl && <div className="mt-4"><audio controls src={audioUrl} className="w-full" /><a href={audioUrl} download="generated.wav" className="mt-2 inline-block text-sm font-medium text-cyan-700">Download generated audio</a></div>}

@@ -67,7 +67,7 @@ def python_install_command(update: bool) -> list[str]:
         command.append("--upgrade")
     else:
         command.extend(["--constraint", str(CONSTRAINTS)])
-    command.extend(["-e", ".[test]", "pip-audit"])
+    command.extend(["-e", ".[test,tts]", "pip-audit"])
     return command
 
 

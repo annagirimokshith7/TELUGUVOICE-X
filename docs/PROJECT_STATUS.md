@@ -7,6 +7,8 @@
 - Free-only policy enforcement and disabled-by-default provider adapters
 - FastAPI control plane and React dashboard
 - WAV validation, normalization, Telugu text validation, consent checks, TTS adapter registry, and evaluation helpers
+- Verified Indic Tiny Telugu fixed-voice ONNX adapter with male/female voices and dashboard synthesis
+- Real Telugu ONNX inference evidence: female and male 24 kHz mono WAV outputs, non-silent
 - GitHub Actions quality, security, integration, orchestrator, worker, recovery, maintenance, release, and manual dashboard deployment workflows
 - Idempotent bootstrap installer with pinned constraints and explicit update mode
 - Downloads tab with one-click GitHub release assets and a push-triggered source-release workflow
@@ -14,7 +16,7 @@
 
 ## Verification evidence
 
-- Python tests: 31 passed
+- Python tests: 37 passed
 - Frontend tests: 1 passed
 - Frontend production build: passed
 - `npm audit`: 0 vulnerabilities after dependency upgrades
@@ -28,7 +30,7 @@
 ## Blocked or requiring human action
 
 - No verified free AI provider is enabled; external agent generation is blocked until manual eligibility verification.
-- No verified Telugu TTS model is registered; synthesis returns 503 until model, license, capability, and lawful audio are verified.
+- Reference-based Telugu voice cloning is not registered; ZONOS3-Mini requires real inference and quality evaluation before approval.
 - Managed Mistral Studio deployment is unavailable on the Free plan.
 - GitHub Pages deployment requires manual dispatch and repository Pages configuration.
 - Branch protection must be configured by the repository administrator.

@@ -18,6 +18,7 @@ from orchestrator.scheduler import Scheduler
 from orchestrator.state_manager import StateManager
 from providers.eligibility import ZeroBillingPolicy
 from providers.provider_registry import ProviderRegistry
+from tts.adapters.indic_tiny import IndicTinyTTSAdapter
 from tts.adapters.registry import TTSRegistry
 
 
@@ -76,10 +77,12 @@ def create_services(
         engine.require_approval = saved_settings["require_approval"]
         providers.throttle_ms = saved_settings["request_throttling_ms"]
     agents = yaml.safe_load((PROJECT_ROOT / "config" / "agents.yaml").read_text(encoding="utf-8"))["agents"]
+    tts = TTSRegistry()
+    tts.register(IndicTinyTTSAdapter())
     return AppServices(
         engine=engine,
         providers=providers,
-        tts=TTSRegistry(),
+        tts=tts,
         github=GitHubManager(),
         repository=repository or project["repository"],
         agents=agents,

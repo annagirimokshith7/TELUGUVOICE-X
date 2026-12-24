@@ -221,19 +221,29 @@ def list_tts_adapters(request: Request) -> list[dict[str, Any]]:
 @router.post("/tts/synthesize")
 async def synthesize(
     request: Request,
-    audio: UploadFile = File(...),
+    audio: UploadFile | None = File(None),
     adapter_name: str = Form(...),
     text: str = Form(...),
-    consent: bool = Form(...),
+    consent: bool = Form(False),
+    voice: str = Form("female"),
+    speed: float = Form(1.0),
 ) -> StreamingResponse:
     app = services(request)
-    suffix = Path(audio.filename or "reference.wav").suffix or ".wav"
     with tempfile.TemporaryDirectory() as directory:
-        reference = Path(directory) / f"reference{suffix}"
-        reference.write_bytes(await audio.read())
+        reference = None
+        if audio is not None:
+            suffix = Path(audio.filename or "reference.wav").suffix or ".wav"
+            reference = Path(directory) / f"reference{suffix}"
+            reference.write_bytes(await audio.read())
         service = TTSService(app.tts)
         try:
-            generated = await service.synthesize(adapter_name, text, reference, consent)
+            generated = await service.synthesize(
+                adapter_name,
+                text,
+                reference,
+                consent,
+                {"voice": voice, "speed": speed},
+            )
         except UnavailableTTSError:
             raise
         capabilities = app.tts.get(adapter_name).get_capabilities()

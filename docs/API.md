@@ -37,4 +37,4 @@ Interactive documentation is available at `/docs` when the FastAPI app is runnin
 - `GET /api/tts/adapters`
 - `POST /api/tts/synthesize`
 
-Synthesis requires multipart fields `audio`, `adapter_name`, `text`, and `consent`. It returns `503` until a verified adapter is registered.
+Synthesis requires multipart fields `adapter_name` and `text`. `audio` and `consent` are required only for reference-based adapters. Fixed-voice adapters also accept optional `voice` and `speed` fields. It returns `503` when the requested verified adapter is not registered.
