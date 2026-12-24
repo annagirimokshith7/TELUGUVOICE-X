@@ -21,6 +21,8 @@ python scripts/bootstrap.py
 
 The bootstrap command creates `.venv`, installs pinned Python and frontend dependencies, and runs tests, builds, and security audits. Use `python scripts/bootstrap.py --skip-verify` for installation only, or `python scripts/bootstrap.py --update` to upgrade dependencies and refresh pins.
 
+On Windows, use `scripts\bootstrap.bat` to install, `scripts\start.bat` to start the API and dashboard, and `scripts\update.bat` for an explicit upgrade.
+
 Run the API:
 
 ```bash
