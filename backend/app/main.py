@@ -11,7 +11,7 @@ from .dependencies import AppServices, create_services
 
 
 def create_app(service_override: AppServices | None = None) -> FastAPI:
-    app = FastAPI(title="TELUGUVOICE-X Control Center", version="0.1.0")
+    app = FastAPI(title="TELUGUVOICE-X Control Center", version="0.2.0")
     app.state.services = service_override or create_services()
     app.include_router(router)
 
