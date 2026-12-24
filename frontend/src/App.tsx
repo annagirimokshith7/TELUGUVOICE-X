@@ -12,7 +12,7 @@ export default function App() {
   const load = useCallback(async () => {
     setError('')
     try {
-      const [overview, tasks, agents, providers, approvals, architecture, security, settings, tests, deployment, reports, activity, versions, workflows, adapters] = await Promise.all([
+      const [overview, tasks, agents, providers, approvals, architecture, security, settings, tests, deployment, reports, activity, versions, workflows, adapters, downloads] = await Promise.all([
         api.overview(),
         api.tasks(),
         api.agents(),
@@ -28,8 +28,9 @@ export default function App() {
         api.versions().catch(() => []),
         api.workflows().catch(() => []),
         api.adapters(),
+        api.downloads(),
       ])
-      setData({ overview, tasks, agents, providers, approvals, architecture, security, settings, tests, deployment, reports, activity, versions, workflows, adapters })
+      setData({ overview, tasks, agents, providers, approvals, architecture, security, settings, tests, deployment, reports, activity, versions, workflows, adapters, downloads })
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Unable to load dashboard data')
     }

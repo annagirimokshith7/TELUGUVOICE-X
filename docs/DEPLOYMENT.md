@@ -16,6 +16,10 @@
 
 The workflow has no automatic push trigger. Deployment requires explicit dispatch.
 
+## One-click download
+
+Manually dispatch `release-download.yml` with a new tag, such as `v0.1.0`. The workflow archives the tracked source as `teluguvoice-x.zip` and creates a GitHub release asset. The dashboard **Downloads** tab lists the latest release assets through `/api/downloads`.
+
 ## Branch protection
 
 Protect `main` and require pull request review and successful quality checks. Never force-push over protected branches. Roll back by restoring the previous known-good commit through an audited pull request.

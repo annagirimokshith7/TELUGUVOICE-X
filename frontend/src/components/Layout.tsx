@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import {
   Activity,
   Bot,
+  Download,
   FileText,
   FlaskConical,
   GitCommit,
@@ -33,6 +34,7 @@ const navigation: Array<{ id: string; label: string; icon: LucideIcon }> = [
   { id: 'reports', label: 'Reports', icon: FileText },
   { id: 'versions', label: 'Version History', icon: History },
   { id: 'tts', label: 'TTS Studio', icon: Mic },
+  { id: 'downloads', label: 'Downloads', icon: Download },
   { id: 'settings', label: 'Settings', icon: Settings },
 ]
 

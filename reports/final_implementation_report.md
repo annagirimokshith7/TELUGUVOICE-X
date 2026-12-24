@@ -13,7 +13,7 @@
 
 ## Verification
 
-- `python -m pytest`: 25 passed
+- `python -m pytest`: 30 passed
 - `npm test`: 1 passed
 - `npm run build`: passed
 - `npm audit`: 0 vulnerabilities after upgrading Vite, Vitest, jsdom, and the React plugin
@@ -21,6 +21,9 @@
 - `python scripts/secret_scan.py .`: no secret patterns detected
 - `python scripts/orchestrator_smoke.py`: completed and produced a checkpoint
 - `python scripts/agent_worker.py`: correctly returned blocked status 2 because no verified free provider is enabled
+- `python scripts/bootstrap.py`: clean installation and full verification passed after removing `.venv` and `node_modules`
+- `python scripts/bootstrap.py --update --skip-verify`: explicit update path passed
+- Downloads API and one-click release asset tab implemented with a manual source-release workflow
 
 ## Not deployed
 

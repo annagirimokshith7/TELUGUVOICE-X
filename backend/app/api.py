@@ -191,6 +191,23 @@ def workflow_history(request: Request) -> list[dict[str, Any]]:
     return app.github.workflow_runs(app.repository)
 
 
+@router.get("/downloads")
+def downloads(request: Request) -> dict[str, Any]:
+    app = services(request)
+    release = app.github.latest_release(app.repository) or {}
+    return {
+        "tag_name": release.get("tag_name"),
+        "assets": [
+            {
+                "name": asset.get("name"),
+                "url": asset.get("browser_download_url"),
+                "size": asset.get("size"),
+            }
+            for asset in release.get("assets", [])
+        ],
+    }
+
+
 @router.post("/tts/text/validate")
 def validate_text(payload: TextValidationRequest) -> dict[str, Any]:
     return {"valid": True, "normalized": normalize_telugu_text(payload.text)}

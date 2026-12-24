@@ -29,6 +29,7 @@ Interactive documentation is available at `/docs` when the FastAPI app is runnin
 - `GET /api/activity`
 - `GET /api/versions`
 - `GET /api/workflows`
+- `GET /api/downloads`
 
 ## TTS
 

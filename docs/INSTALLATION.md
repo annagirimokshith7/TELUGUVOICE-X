@@ -3,19 +3,43 @@
 ## Prerequisites
 
 - Python 3.11 or newer
-- Node.js 22.12 or newer for the current frontend toolchain
+- Node.js 22.22.2+, 24.15+, or 26+ for the current frontend toolchain
 - GitHub CLI for repository automation
 
-## Backend and tests
+## Bootstrap
+
+Run from the repository root after cloning or downloading the repository. Downloads do not execute installation code automatically.
+
+```bash
+python scripts/bootstrap.py
+```
+
+The installer is idempotent. It creates `.venv` when needed, installs the project and test tools using `config/constraints.txt`, runs `npm ci` in `frontend/`, and then executes the secret scan, Python tests, `pip-audit`, frontend tests, `npm audit`, and the production build.
+
+For installation without verification:
+
+```bash
+python scripts/bootstrap.py --skip-verify
+```
+
+To upgrade dependencies within the declared version ranges and refresh the pins:
+
+```bash
+python scripts/bootstrap.py --update
+```
+
+Updates are never performed implicitly by the default install.
+
+## Manual setup
 
 ```bash
 python -m venv .venv
 . .venv/bin/activate
-python -m pip install -e '.[test]'
+python -m pip install -e '.[test]' pip-audit
 python -m pytest
 ```
 
-## Dashboard
+Frontend:
 
 ```bash
 cd frontend
@@ -29,7 +53,7 @@ npm run build
 Start the API:
 
 ```bash
-uvicorn backend.app.main:app --reload
+.venv/bin/python -m uvicorn backend.app.main:app --reload
 ```
 
 Start the dashboard in another terminal:

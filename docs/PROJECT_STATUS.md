@@ -8,10 +8,12 @@
 - FastAPI control plane and React dashboard
 - WAV validation, normalization, Telugu text validation, consent checks, TTS adapter registry, and evaluation helpers
 - GitHub Actions quality, security, integration, orchestrator, worker, recovery, maintenance, release, and manual dashboard deployment workflows
+- Idempotent bootstrap installer with pinned constraints and explicit update mode
+- Downloads tab with one-click GitHub release assets and a manual source-release workflow
 
 ## Verification evidence
 
-- Python tests: 25 passed
+- Python tests: 30 passed
 - Frontend tests: 1 passed
 - Frontend production build: passed
 - `npm audit`: 0 vulnerabilities after dependency upgrades
@@ -19,6 +21,8 @@
 - Secret scan: no patterns detected
 - Orchestrator smoke test: passed
 - Disabled-provider worker behavior: verified blocked with exit status 2
+- Clean bootstrap after removing `.venv` and `node_modules`: passed with `pip 26.3.1`
+- Explicit update mode with `--update --skip-verify`: passed
 
 ## Blocked or requiring human action
 
