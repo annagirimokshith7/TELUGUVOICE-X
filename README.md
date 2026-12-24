@@ -32,6 +32,14 @@ See [docs/TTS_MODELS.md](docs/TTS_MODELS.md) for model research, license evidenc
 
 On Windows, use `scripts\bootstrap.bat` to install, `scripts\start.bat` to start the API and dashboard, and `scripts\update.bat` for an explicit upgrade.
 
+For the isolated automatic update-and-start launcher, run:
+
+```bash
+python scripts/auto_update.py
+```
+
+It checks for releases, verifies and installs updates inside `.auto-update`, and starts only loopback services. See [docs/AUTO_UPDATE.md](docs/AUTO_UPDATE.md).
+
 Run the API:
 
 ```bash

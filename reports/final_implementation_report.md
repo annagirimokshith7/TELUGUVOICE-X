@@ -14,7 +14,7 @@
 
 ## Verification
 
-- `python -m pytest`: 37 passed
+- `python -m pytest`: 44 passed
 - `npm test`: 1 passed
 - `npm run build`: passed
 - `npm audit`: 0 vulnerabilities after upgrading Vite, Vitest, jsdom, and the React plugin
@@ -23,10 +23,12 @@
 - `python scripts/orchestrator_smoke.py`: completed and produced a checkpoint
 - `python scripts/agent_worker.py`: correctly returned blocked status 2 because no verified free provider is enabled
 - `python scripts/tts_smoke.py`: real Telugu female and male ONNX inference produced non-silent 24 kHz mono WAV files
+- `python scripts/auto_update.py --check-only`: latest release check passed; real release download, SHA-256 verification, and safe extraction passed
 - `python scripts/bootstrap.py`: clean installation and full verification passed after removing `.venv` and `node_modules`
 - `python scripts/bootstrap.py --update --skip-verify`: explicit update path passed
 - Downloads API and one-click release asset tab implemented with a push-triggered source-release workflow using `release.tag`
 - Windows batch wrappers for bootstrap, start, and explicit update added with static validation
+- Isolated automatic local updater added with verified downloads, safe extraction, cache isolation, and loopback startup
 
 ## Not deployed
 
