@@ -3,6 +3,7 @@
 ## Commands
 
 ```bash
+python scripts/bootstrap.py
 python -m pytest
 python -m pytest tests/integration
 python scripts/secret_scan.py .

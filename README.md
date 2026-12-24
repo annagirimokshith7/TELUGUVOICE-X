@@ -15,20 +15,21 @@ The authoritative specification is [docs/PROJECT_BOOK.md](docs/PROJECT_BOOK.md).
 ## Quickstart
 
 ```bash
-python -m venv .venv
-. .venv/bin/activate
-python -m pip install -e '.[test]'
-python -m pytest
-uvicorn backend.app.main:app --reload
+python scripts/bootstrap.py
 ```
 
-Dashboard:
+The bootstrap command creates `.venv`, installs pinned Python and frontend dependencies, and runs tests, builds, and security audits. Use `python scripts/bootstrap.py --skip-verify` for installation only, or `python scripts/bootstrap.py --update` to upgrade dependencies and refresh pins.
+
+Run the API:
+
+```bash
+.venv/bin/python -m uvicorn backend.app.main:app --reload
+```
+
+Run the dashboard:
 
 ```bash
 cd frontend
-npm ci
-npm test
-npm run build
 VITE_API_URL=http://127.0.0.1:8000 npm run dev
 ```
 
